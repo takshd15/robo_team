@@ -1,0 +1,73 @@
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  border-right: 1px solid var(--line);
+  padding: 1.2rem 1rem;
+}
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.15rem;
+}
+
+.entry {
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: 0;
+  border-radius: 0.5rem;
+  color: var(--text-muted);
+  font: inherit;
+  padding: 0.5rem 0.7rem;
+  cursor: pointer;
+}
+
+.entry:hover {
+  color: var(--text);
+  background: var(--surface);
+}
+
+.active {
+  color: var(--text);
+  background: var(--surface);
+  font-weight: 600;
+}
+
+.site {
+  margin-top: auto;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  padding: 0 0.7rem;
+}
+
+@media (max-width: 48rem) {
+  /* The sidebar becomes a row of tabs that scrolls sideways. Both min-width:0
+     are load-bearing: without them a grid item keeps its content's full width
+     and the whole page ends up as wide as the list of types. */
+  .sidebar {
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+    padding: 0.8rem;
+    min-width: 0;
+  }
+
+  .list {
+    grid-auto-flow: column;
+    grid-auto-columns: max-content;
+    overflow-x: auto;
+    min-width: 0;
+    gap: 0.3rem;
+  }
+
+  .entry {
+    white-space: nowrap;
+  }
+
+  .site {
+    display: none;
+  }
+}
