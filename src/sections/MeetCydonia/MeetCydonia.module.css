@@ -1,0 +1,275 @@
+.section {
+  overflow: hidden;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  align-items: center;
+  gap: 24px;
+  min-height: min(86svh, 860px);
+}
+
+/* ---- the list ---- */
+.list {
+  position: relative;
+  z-index: 2;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: clamp(34px, 3.7vw, 56px);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  margin-bottom: 18px;
+}
+
+.parts {
+  list-style: none;
+}
+
+.parts button {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 6px 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  text-align: left;
+  font-family: var(--font-display);
+  font-size: clamp(26px, 2.6vw, 38px);
+  line-height: 1.2;
+  color: var(--text-muted);
+  transition:
+    color 0.25s,
+    transform 0.35s var(--ease);
+}
+
+/* the dot in front of the chosen part */
+.parts button::before {
+  content: '';
+  width: 0.42em;
+  height: 0.42em;
+  flex: none;
+  border-radius: 50%;
+  background: var(--regolith);
+  opacity: 0;
+  transform: scale(0.4);
+  transition:
+    transform 0.35s var(--ease),
+    opacity 0.25s;
+}
+
+.parts button:hover {
+  color: var(--text);
+  transform: translateX(4px);
+}
+
+.parts button[aria-pressed='true'] {
+  color: var(--text);
+}
+
+.parts button[aria-pressed='true']::before {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.parts button:focus-visible {
+  outline: 3px solid var(--regolith);
+  outline-offset: 3px;
+}
+
+.fact {
+  margin-top: 32px;
+  max-width: 36ch;
+  min-height: 9.5em; /* room for the longest fact, so nothing jumps */
+}
+
+.factBody {
+  animation: fact-in 0.4s var(--ease);
+}
+
+.fact h3 {
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.fact p {
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.teamLink {
+  display: inline-block;
+  margin-top: 14px;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--lavender);
+}
+
+.teamLink:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+@keyframes fact-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+/* ---- the drawing on the disc ---- */
+.stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+
+.disc {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(62vh, 78%);
+  aspect-ratio: 1;
+  transform: translate(-50%, -52%);
+  overflow: visible;
+  fill: var(--regolith);
+}
+
+.rover {
+  position: relative;
+  width: 100%;
+  overflow: visible;
+}
+
+/* class names come from cydoniaDrawing.js */
+.rover :global(.ln) {
+  fill: var(--ink);
+  stroke: var(--text);
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+  transition:
+    fill 0.35s,
+    stroke 0.35s;
+}
+
+.rover :global(.ln.nf) {
+  fill: none;
+}
+
+.rover :global(.ln.of) {
+  fill: var(--text);
+}
+
+.rover :global(.tb) {
+  fill: none;
+  stroke: var(--text);
+  stroke-width: 14;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: stroke 0.35s;
+}
+
+.rover :global(.tbi) {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 11;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: stroke 0.35s;
+}
+
+.rover :global(.txt) {
+  fill: var(--text);
+  font-family: var(--font);
+  font-weight: 500;
+}
+
+/* the chosen part: filled brand purple, outlined white */
+.rover :global(.on .ln) {
+  fill: var(--brand);
+  stroke: #fff;
+}
+
+.rover :global(.on .ln.nf) {
+  fill: none;
+}
+
+.rover :global(.on .ln.o),
+.rover :global(.on .ln.of) {
+  fill: var(--lav);
+  stroke: #fff;
+}
+
+.rover :global(.on .tb) {
+  stroke: #fff;
+}
+
+.rover :global(.on .tbi) {
+  stroke: var(--brand);
+}
+
+.rover :global(.on .txt) {
+  fill: #fff;
+}
+
+/* ---- phones: the drawing first, the parts as a row you can swipe ---- */
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+  }
+
+  .stage {
+    grid-row: 1;
+    padding: 8vw 0 4vw;
+  }
+
+  .disc {
+    width: 80vw;
+  }
+
+  .list {
+    min-width: 0;
+  }
+
+  /* all six stay in view: they wrap into rows instead of scrolling sideways */
+  .parts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px 24px;
+  }
+
+  .parts button {
+    gap: 10px;
+    font-size: 22px;
+    white-space: nowrap;
+  }
+
+  .fact {
+    margin-top: 20px;
+    min-height: 0;
+  }
+
+  .fact p {
+    font-size: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .factBody {
+    animation: none;
+  }
+
+  .parts button,
+  .parts button::before {
+    transition: none;
+  }
+}

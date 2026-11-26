@@ -1,0 +1,17 @@
+.mark {
+  width: 1.6em;
+  height: 1.6em;
+  flex: none;
+  fill: currentColor;
+  transition: transform 0.5s var(--ease);
+}
+
+a:hover > .mark {
+  transform: rotate(-180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mark {
+    transition: none;
+  }
+}

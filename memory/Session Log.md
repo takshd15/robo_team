@@ -8,6 +8,15 @@ updated: 2026-10-29
 
 Back to [[00 Index]]
 
+## 2026-11-26 · COCONUT (windows) — front page merged with the Vercel design
+- Fresh Windows checkout: `npm install`, `server/.env` from the example (dev login). Port 5173 was taken by another project, so Vite ran on 5174.
+- Took the hero + pinned scroll story and "Meet Cydonia" from roboteam-ten.vercel.app (static HTML, ported to React: `sections/RoverHero/` with `HeroScene.js` + `HeroDirector.js`, `sections/MeetCydonia/`, shared `components/CydoniaDrawing/cydoniaDrawing.js`). Rover redrawn with four wheels.
+- Palette from the Vercel site in `tokens.css` (night #2D1340, haze #F4F3F6, lavender #C77DFF); fonts stay Aldrich + Saira.
+- Statement, Stats, About, Competitions kept and restyled (no eyebrow labels, no mono, Stats on a purple field, real Cydonia photo in About).
+- ScrollStory + rover pet are no longer on the front page (code kept).
+- Checked with Playwright at 1440 / 768 / 390, both themes, reduced motion; lint, build, 164 tests pass.
+- Same day, second round: Alumni ("Where our alumni went", six quotes + photos), Partners ("Our partners", logos + websites, two big university tiles) and Join (now "Join the waiting list": mailto form, NASA Curiosity wheel clip) rebuilt in the Vercel designs. New optional partner field `size` (Main/Regular). Footage credit in the footer.
+
 ## 2026-10-29 · 1770np (mac) — admin login on this laptop, pet stays on the planet, skip button
 - This laptop had no `server/.env` and stale `node_modules` (express missing). Made `.env` from the example (dev login, new secret), `npm install`. Its `server/storage/` is fresh, so no edits from the other laptop.
 - Rover pet now only lives on the planet: drives home when the stage scrolls away (`rover-home` event back to StoryDirector), no pet on other pages.

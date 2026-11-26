@@ -1,5 +1,5 @@
-import { useState } from 'react'
-import { Link } from 'react-router-dom'
+import { useEffect, useState } from 'react'
+import { Link, useLocation } from 'react-router-dom'
 import Button from '../Button/Button.jsx'
 import SmartLink from '../SmartLink/SmartLink.jsx'
 import ThemeToggle from '../ThemeToggle/ThemeToggle.jsx'
@@ -8,12 +8,24 @@ import logoIcon from '../../assets/images/whitefg_purplebg_small.png'
 import styles from './Navbar.module.css'
 
 // Top bar on every page. On phones the links fold into a menu button.
+// At the very top of the front page it is see-through, with light text over the night hero.
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false)
+  const [atTop, setAtTop] = useState(true)
+  const { pathname } = useLocation()
   const closeMenu = () => setMenuOpen(false)
 
+  useEffect(() => {
+    const check = () => setAtTop(scrollY < 40)
+    check()
+    addEventListener('scroll', check, { passive: true })
+    return () => removeEventListener('scroll', check)
+  }, [])
+
+  const overHero = pathname === '/' && atTop && !menuOpen
+
   return (
-    <nav className={styles.nav}>
+    <nav className={`${styles.nav} ${overHero ? styles.overHero : ''}`}>
       <div className={`wrap ${styles.inner}`}>
         <Link to="/" className={styles.brand} onClick={closeMenu}>
           <img src={logoIcon} alt="" className={styles.icon} />

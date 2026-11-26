@@ -1,26 +1,41 @@
+/*
+ * The fill and text colour can be changed from outside with two variables, e.g. on the night hero:
+ *   --button-bg: #fff; --button-ink: var(--brand);
+ */
 .button {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
   padding: 12px 26px;
   border-radius: 999px;
-  font-size: 14px;
-  font-weight: 400;
+  font-size: 15px;
+  font-weight: 500;
   white-space: nowrap;
   transition:
     background 0.3s,
-    border-color 0.3s;
+    border-color 0.3s,
+    transform 0.35s var(--ease);
+}
+
+.button:active {
+  transform: scale(0.98);
 }
 
 .small {
   padding: 8px 18px;
 }
 
+.withMark {
+  padding-left: 12px;
+}
+
 .primary {
-  background: var(--brand);
-  color: #fff;
+  background: var(--button-bg, var(--brand));
+  color: var(--button-ink, #fff);
 }
 
 .primary:hover {
-  background: var(--brand-bright);
+  background: var(--button-bg-hover, var(--brand-bright));
 }
 
 .ghost {
@@ -30,4 +45,15 @@
 
 .ghost:hover {
   border-color: var(--lavender);
+}
+
+.button:focus-visible {
+  outline: 3px solid var(--regolith);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button {
+    transition: none;
+  }
 }

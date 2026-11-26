@@ -1,5 +1,6 @@
 import usePageTitle from '../../hooks/usePageTitle.js'
-import ScrollStory from '../../sections/ScrollStory/ScrollStory.jsx'
+import RoverHero from '../../sections/RoverHero/RoverHero.jsx'
+import MeetCydonia from '../../sections/MeetCydonia/MeetCydonia.jsx'
 import Statement from '../../sections/Statement/Statement.jsx'
 import Stats from '../../sections/Stats/Stats.jsx'
 import About from '../../sections/About/About.jsx'
@@ -13,12 +14,15 @@ import Join from '../../sections/Join/Join.jsx'
 import Contact from '../../sections/Contact/Contact.jsx'
 
 // The front page, top to bottom. To reorder or remove a section, edit this list.
+// The planet scroll story (sections/ScrollStory) is kept in the code but not shown;
+// put <ScrollStory /> back here to bring it (and the rover pet) back.
 export default function HomePage() {
   usePageTitle(null)
 
   return (
     <>
-      <ScrollStory />
+      <RoverHero />
+      <MeetCydonia />
       <Statement />
       <Stats />
       <About />

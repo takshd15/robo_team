@@ -1,45 +1,44 @@
+/* The numbers sit on one field of brand purple, the same in both themes. */
 .stats {
-  padding-top: 0;
+  padding: 96px 0;
+  background: var(--brand);
+  color: #fff;
 }
 
 .row {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  border-block: 1px solid var(--line);
-}
-
-.stat {
-  padding: 48px 12px;
-  text-align: center;
-}
-
-.stat + .stat {
-  border-left: 1px solid var(--line);
+  gap: 24px;
 }
 
 .stat b {
   display: block;
   font-family: var(--font-display);
-  font-size: clamp(48px, 7vw, 88px);
+  font-size: clamp(64px, 8vw, 120px);
   font-weight: 400;
-  letter-spacing: 0;
+  letter-spacing: -0.02em;
   line-height: 1;
 }
 
 .stat span {
-  font-size: 12px;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--text-muted);
+  display: block;
+  margin-top: 10px;
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--sunset);
 }
 
 @media (max-width: 800px) {
-  .row {
-    grid-template-columns: 1fr;
+  .stats {
+    padding: 64px 0;
   }
 
-  .stat + .stat {
-    border-left: 0;
-    border-top: 1px solid var(--line);
+  .row {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+
+  .stat span {
+    font-size: 15px;
   }
 }

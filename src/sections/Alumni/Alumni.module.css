@@ -1,37 +1,91 @@
-.alumni {
-  text-align: center;
+.head {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  column-gap: 24px;
+  align-items: end;
+  margin-bottom: 56px;
 }
 
-.label {
-  font-size: 12px;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--lavender);
+.title {
+  grid-column: 1 / 7;
+  font-family: var(--font-display);
+  font-size: clamp(34px, 3.7vw, 56px);
+  font-weight: 400;
+  line-height: 1.05;
 }
 
-.figure + .figure {
-  margin-top: 80px;
+.lead {
+  grid-column: 7 / 13;
+  font-size: 19px;
+  font-weight: 400;
 }
 
-.quote {
-  max-width: 860px;
-  margin: 24px auto 0;
-  font-size: clamp(24px, 3.2vw, 38px);
-  font-weight: 200;
-  line-height: 1.35;
-  letter-spacing: -0.01em;
+/* two columns that fill top to bottom, like a newspaper */
+.quotes {
+  columns: 2;
+  column-gap: 48px;
 }
 
-.caption {
-  margin-top: 28px;
+.figure {
+  break-inside: avoid;
+  margin: 0 0 48px;
+}
+
+.figure blockquote {
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+/* one big opening quote mark per quote, in the accent purple */
+.figure blockquote::before {
+  content: '“';
+  display: block;
+  height: 28px;
+  font-family: var(--font-display);
+  font-size: 64px;
+  line-height: 0.8;
+  color: var(--regolith);
+}
+
+.figure figcaption {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 16px;
+  font-size: 15px;
   color: var(--text-muted);
-  font-size: 14px;
 }
 
-.caption img {
-  width: 52px;
-  height: 52px;
+.figure figcaption img {
+  width: 40px;
+  height: 40px;
+  flex: none;
   border-radius: 50%;
   object-fit: cover;
-  margin: 0 auto 10px;
+}
+
+.figure figcaption b {
+  font-weight: 600;
+  color: var(--text);
+}
+
+@media (max-width: 900px) {
+  .head {
+    grid-template-columns: 1fr;
+    row-gap: 20px;
+  }
+
+  .title,
+  .lead {
+    grid-column: 1;
+  }
+
+  .quotes {
+    columns: 1;
+  }
+
+  .figure blockquote {
+    font-size: 18px;
+  }
 }

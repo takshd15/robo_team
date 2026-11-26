@@ -6,12 +6,12 @@ import styles from './WordRise.module.css'
  * A headline whose words slide up into place one after another.
  * Without `shown` it plays when scrolled into view; with `shown` the parent decides (e.g. the scroll story).
  */
-export default function WordRise({ text, as: Tag = 'span', shown, className = '' }) {
+export default function WordRise({ text, as: Tag = 'span', shown, className = '', id }) {
   const [ref, inView] = useInView()
   const visible = shown ?? inView
 
   return (
-    <Tag ref={ref} className={`${className} ${visible ? styles.shown : ''}`} aria-label={text}>
+    <Tag ref={ref} id={id} className={`${className} ${visible ? styles.shown : ''}`} aria-label={text}>
       {text.split(' ').map((word, i) => (
         <Fragment key={i}>
           {i > 0 && ' '}

@@ -1,26 +1,27 @@
+/* A real table of results, so its rows keep their lines. */
 .table {
   margin-top: 48px;
 }
 
 .row {
   display: grid;
-  grid-template-columns: 140px 1fr auto 24px;
+  grid-template-columns: 160px 1fr auto 24px;
   align-items: baseline;
   gap: 20px;
   padding: 26px 0;
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid var(--line); /* taste-skill-ignore: rows of a real results table */
 }
 
 .head {
   padding: 0 0 12px;
-  font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 14px;
+  font-weight: 500;
   color: var(--text-muted);
 }
 
 .year {
-  font-family: var(--font-mono);
-  font-size: 34px;
+  font-family: var(--font-display);
+  font-size: 40px;
   font-weight: 400;
   color: var(--lavender);
 }
@@ -31,8 +32,8 @@
 }
 
 .competition {
-  font-family: var(--font-mono);
-  font-size: 13px;
+  font-size: 16px;
+  font-weight: 500;
   color: var(--text-muted);
 }
 
@@ -56,7 +57,7 @@
 }
 
 .note {
-  padding: 0 0 24px 160px;
+  padding: 0 0 24px 180px;
   color: var(--text-muted);
 }
 

@@ -27,6 +27,14 @@ Back to [[00 Index]]. Newest at the bottom of each section. Don't reverse these 
 - **2D line drawing, not 3D** (Ethan's choice; no CAD model needed, light bundle).
 - **The rover has four wheels** (Ethan, 2026-10-29: the real rover is four-wheeled now). Side view shows two wheels on one rocker leg; the bogie is gone. Story text says "four wheels". Same for the pet drawing.
 
+## Front page merged with the Vercel design (2026-11-26)
+- **The user asked to combine the two sites:** the hero with its scroll animation and "Meet Cydonia" from roboteam-ten.vercel.app, then Statement, Stats, About and Competitions from this site. **Fonts from this site** (Aldrich, Saira), **colours from the Vercel site** (night purple, haze grey, lavender).
+- **The planet scroll story and the rover pet are off the front page**, replaced by the new hero. Their code stays (`sections/ScrollStory`, `components/RoverPet`); putting `<ScrollStory />` back in `HomePage.jsx` brings both back.
+- **The Vercel rover drawing had six wheels; redrawn with four** (one front, one rear per side), to match the real rover and the 2026-10-29 decision. Checked against the Vercel site's own photo of Cydonia.
+- **The hero's facts line up with the page margin** and Cydonia moves only as far left as needed to clear them (`HeroDirector.layout()`). In the original they sat at a fixed spot that touched the screen edge at 1440px.
+- **No blur on the navbar.** It is solid `--ink`, and see-through with light text only at the top of the front page, over the night hero.
+- **New sections follow the taste-skill house rules** (no eyebrow labels, no mono, no hairlines except the real results table). Older sections (Team, Events, Alumni, Partners, Join, Contact) were left as they were apart from the colours.
+
 ## Rover pet (cursor companion)
 - **It does not follow the cursor tightly.** **Click** and it drives there; otherwise it wanders to stay near the cursor. It has moods (happy, sad, dance, curious, sleepy, lonely) like a pet.
 - **It drives like a car** (heading, steering, braking, tilts with direction). **Text is solid:** it plans a route around words (grid + A*) and gets **sad when stuck** or when you click on text.

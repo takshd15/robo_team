@@ -1,41 +1,80 @@
-.columns {
+.grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 5fr 6fr;
   gap: 64px;
-  margin-top: 56px;
+  align-items: start;
 }
 
-.columns h3 {
+.text {
+  display: grid;
+  gap: 36px;
+}
+
+/* the intro under the title reads in full ink here, not grey */
+.text header p {
+  color: var(--text);
+  font-size: 18px;
+  font-weight: 400;
+}
+
+.grid h3 {
   font-size: 20px;
   font-weight: 600;
   margin-bottom: 10px;
 }
 
-.columns p {
-  color: var(--text-muted);
+.grid p {
+  max-width: 62ch;
+  font-weight: 400;
 }
 
-.spaced {
-  margin-top: 32px;
+.side {
+  display: grid;
+  gap: 48px;
+}
+
+.photo img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+
+.photo figcaption {
+  margin-top: 12px;
+  font-size: 14px;
+  color: var(--text-muted);
 }
 
 .skills {
   list-style: none;
-  margin-top: 14px;
+  display: grid;
+  gap: 14px;
+  margin-top: 16px;
 }
 
 .skills li {
-  padding: 12px 0;
-  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  font-size: 18px;
+  font-weight: 400;
 }
 
+/* the same dot that marks the chosen part in "Meet Cydonia" */
 .skills li::before {
-  content: '→ ';
-  color: var(--lavender);
+  content: '';
+  width: 10px;
+  height: 10px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--regolith);
+  transform: translateY(-2px);
 }
 
 @media (max-width: 800px) {
-  .columns {
+  .grid {
     grid-template-columns: 1fr;
+    gap: 48px;
   }
 }

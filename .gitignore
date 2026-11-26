@@ -28,3 +28,6 @@ dist-ssr
 # The admin server's live data and secrets (never in git)
 server/.env
 server/storage/
+
+# taste-skill design checks (screenshots, reports)
+.taste-skill/

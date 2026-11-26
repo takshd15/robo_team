@@ -2,9 +2,23 @@
   position: sticky;
   top: 0;
   z-index: 20;
-  backdrop-filter: blur(14px);
-  background: color-mix(in srgb, var(--ink) 72%, transparent);
-  border-bottom: 1px solid var(--line);
+  background: var(--ink);
+  transition:
+    background 0.3s,
+    color 0.3s;
+}
+
+/* over the night hero: no ground, light text, a white "Join us" (the hero is night in both themes) */
+.overHero {
+  background: transparent;
+  --text: var(--haze);
+  --text-muted: color-mix(in srgb, var(--haze) 84%, transparent);
+  --line: color-mix(in srgb, var(--haze) 30%, transparent);
+  --lavender: var(--lav);
+  --button-bg: #fff;
+  --button-ink: var(--brand);
+  --button-bg-hover: var(--sunset);
+  color: var(--text);
 }
 
 .inner {

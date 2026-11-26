@@ -1,0 +1,360 @@
+/*
+ * The hero is always night, in both themes. It slides up under the navbar (-64px),
+ * which is see-through at the top of the front page (see Navbar).
+ */
+.hero {
+  position: relative;
+  margin-top: -64px;
+  padding: 0;
+  background: var(--night);
+  color: var(--haze);
+}
+
+.pin {
+  position: relative;
+  height: 100svh;
+  min-height: 640px;
+  overflow: hidden;
+}
+
+/* wide screens with motion: the scene stays put for 240% of a screen while the story plays */
+@media (min-width: 901px) and (prefers-reduced-motion: no-preference) {
+  .hero {
+    height: 240vh;
+  }
+
+  .pin {
+    position: sticky;
+    top: 0;
+  }
+}
+
+.art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* ---- the words ---- */
+.copy {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: clamp(128px, 17vh, 190px);
+  z-index: 3;
+  will-change: transform, opacity;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: clamp(44px, 5.6vw, 92px);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  text-wrap: balance; /* "Build a Mars rover / with us.", never a lonely "us." */
+}
+
+.intro {
+  margin-top: 32px;
+  max-width: 30em;
+  font-size: 19px;
+  font-weight: 400;
+  line-height: 1.55;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 28px;
+  margin-top: 36px;
+}
+
+.primary {
+  --button-bg: #fff;
+  --button-ink: var(--brand);
+  --button-bg-hover: var(--sunset);
+  padding: 14px 28px 14px 14px;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.textLink {
+  position: relative;
+  padding-bottom: 4px;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.textLink::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: currentColor;
+  transform-origin: right;
+  transition: transform 0.4s var(--ease);
+}
+
+.textLink:hover::after {
+  transform: scaleX(0);
+}
+
+.textLink:focus-visible {
+  outline: 3px solid var(--regolith);
+  outline-offset: 4px;
+}
+
+.foot {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 26px;
+  z-index: 3;
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--sunset);
+  /* night around the letters, so the ground lines behind never cut through them
+     (same colour as the ground, so it reads as a gap in the lines, not a shadow) */
+  text-shadow: 0 0 3px var(--night), 0 0 8px var(--night), 0 0 14px var(--night); /* taste-skill-ignore: legibility halo */
+}
+
+.cue {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.cue i {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--lav);
+  animation: bob 2.4s var(--ease) infinite;
+}
+
+@keyframes bob {
+  50% {
+    transform: translateY(6px);
+  }
+}
+
+/* entrance: the title's words rise (WordRise), then the rest fades up */
+@media (prefers-reduced-motion: no-preference) {
+  .enter {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  .ready .enter {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 0.9s var(--ease) 0.75s,
+      transform 0.9s var(--ease) 0.75s;
+  }
+
+  .ready .actions {
+    transition-delay: 0.88s;
+  }
+
+  .ready .foot {
+    transition-delay: 1.1s;
+  }
+}
+
+/* ---- the line drawing (class names come from HeroScene.js and cydoniaDrawing.js) ---- */
+.art :global(.ln) {
+  fill: var(--night);
+  stroke: var(--haze);
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.art :global(.ln.nf) {
+  fill: none;
+}
+
+.art :global(.ln.o) {
+  stroke: var(--regolith);
+}
+
+.art :global(.ln.of) {
+  fill: var(--regolith);
+  stroke: var(--regolith);
+}
+
+.art :global(.ln.dim) {
+  opacity: 0.55;
+}
+
+.art :global(.ln.planet) {
+  fill: var(--planet);
+  stroke: var(--lav);
+}
+
+.art :global(.tb) {
+  fill: none;
+  stroke: var(--haze);
+  stroke-width: 14;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.art :global(.tbi) {
+  fill: none;
+  stroke: var(--night);
+  stroke-width: 11;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.art :global(.txt) {
+  fill: var(--haze);
+  font-family: var(--font);
+  font-weight: 500;
+}
+
+.art :global(.plus) {
+  stroke: var(--haze);
+  stroke-width: 1.6;
+  vector-effect: non-scaling-stroke;
+}
+
+.art :global(.star) {
+  fill: var(--haze);
+  opacity: 0.55;
+}
+
+.art :global(.dust),
+.art :global(.dot) {
+  fill: var(--lav);
+}
+
+.art :global(.shade) {
+  fill: var(--night);
+  opacity: 0.55;
+}
+
+.art :global(.groundFill) {
+  fill: var(--night);
+}
+
+/* the facts: name of the part, then the fact, with a dark halo so lines never cut through them */
+.art :global(.callout text) {
+  font-family: var(--font);
+  font-weight: 600;
+  paint-order: stroke;
+  stroke: var(--night);
+  stroke-width: 10px;
+  stroke-linejoin: round;
+}
+
+.art :global(.callout .part) {
+  fill: var(--sunset);
+}
+
+.art :global(.callout .fact) {
+  fill: var(--haze);
+}
+
+.art :global(.callout .lead) {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .art :global(.twinkle) {
+    animation: twinkle 3.6s ease-in-out infinite;
+    animation-delay: var(--d, 0s);
+  }
+
+  /* the entrance: every line draws itself (HeroDirector sets each line's --d delay) */
+  .art:global(.drawing) :global(.ln),
+  .art:global(.drawing) :global(.tb),
+  .art:global(.drawing) :global(.plus) {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: draw 1.5s var(--ease) forwards;
+    animation-delay: var(--d, 0s);
+  }
+
+  .art:global(.drawing) :global(.tbi) {
+    opacity: 0;
+    animation: fade-in 0.6s forwards;
+    animation-delay: calc(var(--d, 0s) + 0.6s);
+  }
+}
+
+@keyframes twinkle {
+  50% {
+    opacity: 0.25;
+  }
+}
+
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes fade-in {
+  to {
+    opacity: 1;
+  }
+}
+
+/* ---- phones and small tablets: no pin, the scene sits under the words ---- */
+@media (max-width: 900px) {
+  .pin {
+    height: auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    padding-top: 104px;
+  }
+
+  .copy {
+    position: relative;
+    top: auto;
+    order: -1; /* the words first, the scene under them */
+  }
+
+  .title {
+    font-size: clamp(36px, 9.4vw, 60px);
+  }
+
+  .intro {
+    margin-top: 24px;
+    font-size: 17px;
+  }
+
+  .art {
+    position: relative;
+    inset: auto;
+    height: auto;
+    aspect-ratio: 1080 / 780;
+    margin-top: 24px;
+  }
+
+  .foot {
+    position: relative;
+    bottom: auto;
+    flex-wrap: wrap;
+    padding: 16px 0 28px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cue i {
+    animation: none;
+  }
+}

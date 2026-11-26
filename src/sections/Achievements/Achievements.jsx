@@ -31,7 +31,6 @@ export default function Achievements() {
     <section id="competitions">
       <div className="wrap">
         <SectionHeader
-          label="Competitions"
           title={
             <>
               Next up: <span>ERC 2026.</span>

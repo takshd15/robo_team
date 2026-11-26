@@ -1,28 +1,40 @@
 /*
- * Colour palette and fonts. Every colour comes from the logo purple (#5A1C74).
+ * Colour palette and fonts. Every colour is one family of purples around the logo purple (#5A1C74),
+ * taken from the new hero design (night purple, haze grey, lavender accent).
  * Use these variables in CSS instead of raw hex codes, e.g. color: var(--text-muted);
  *
- * Rule: --brand is too dark for text on --ink. For purple text, use --lavender.
+ * Rule: --brand is too dark for text on the dark ground. For purple text, use --lavender.
  */
 :root {
+  /* Fixed colours: the same in both themes. The hero is always night. */
+  --night: #2d1340;        /* darkest purple: the hero and dark grounds */
+  --night-2: #3e1a58;      /* one tone step up from night */
+  --planet: #4a1660;       /* the planet in the hero */
+  --regolith: #9d4edd;     /* accent purple for drawings and dots */
+  --lav: #c77dff;          /* light accent on dark grounds */
+  --sunset: #e0c3fc;       /* pale lavender for small text on night */
+  --haze: #f4f3f6;         /* light grey ground, and light text on night */
+  --basalt: #1c1626;       /* darkest text */
+
   --brand: #5a1c74;        /* logo purple: fills, buttons */
-  --brand-bright: #8b4fb0; /* glows, hover borders */
-  --lavender: #c7a4e8;     /* purple text and accent words on dark */
+  --brand-bright: #7b2cbf; /* hover */
+  --lavender: #c77dff;     /* purple text and accent words on the dark ground */
 
-  --ink: #0e0a14;          /* page background */
-  --surface: #17111f;      /* cards */
-  --line: #2a2135;         /* hairline borders */
-  --paper: #f6f3f9;        /* light band (contact) */
-  --on-paper: #0e0a14;     /* text on the light band, same in both themes */
+  /* Theme colours: dark theme values here, light theme below */
+  --ink: #2d1340;          /* page background */
+  --surface: #3e1a58;      /* one step up from the page */
+  --line: #55306e;         /* the few lines that remain (table rows, form fields) */
+  --paper: #f4f3f6;        /* light band (contact) */
+  --on-paper: #1c1626;     /* text on the light band, same in both themes */
 
-  --text: #f4f1f7;
-  --text-muted: #a69cb3;
-  --text-on-paper: #5d5468;
+  --text: #f4f3f6;
+  --text-muted: #d4c4e2;
+  --text-on-paper: #55505e;
 
   --font: 'Saira', system-ui, sans-serif; /* body text, links, buttons; variable font, any weight 100–900 */
   --font-display: 'Aldrich', 'Saira', sans-serif; /* headlines and big numbers; only has one weight */
-  --font-mono: 'JetBrains Mono', ui-monospace, monospace; /* labels, data, the blueprint feel */
-  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace; /* older labels; new sections use Saira instead */
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 /*
@@ -30,13 +42,13 @@
  * (see index.html and hooks/useTheme.js). Brand purple stays the same.
  */
 :root[data-theme='light'] {
-  --lavender: #7b3fa0;     /* darker, so purple text stays readable on white */
+  --lavender: #7b2cbf;     /* darker, so purple text stays readable on haze */
 
-  --ink: #fbf9fd;
+  --ink: #f4f3f6;
   --surface: #ffffff;
-  --line: #e7e0ee;
-  --paper: #efe7f5;        /* the contact band becomes a soft purple tint */
+  --line: #ddd5e6;
+  --paper: #eae2f2;        /* the contact band becomes a soft purple tint */
 
-  --text: #1a1320;
-  --text-muted: #5d5468;
+  --text: #1c1626;
+  --text-muted: #55505e;
 }

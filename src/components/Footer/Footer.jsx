@@ -1,6 +1,7 @@
 import SmartLink from '../SmartLink/SmartLink.jsx'
 import { navLinks, footerLinks } from '../../data/navigation.js'
 import { useContent } from '../../content/useContent.js'
+import { waitingList } from '../../data/waitingList.js'
 import logo from '../../assets/images/whitefg_purplebg.png'
 import styles from './Footer.module.css'
 
@@ -38,7 +39,11 @@ export default function Footer() {
         </div>
       </div>
       <div className={`wrap ${styles.bottom}`}>
-        © {year} RoboTeam Twente. All rights reserved.
+        <p>© {year} RoboTeam Twente. All rights reserved.</p>
+        <p className={styles.credits}>
+          Footage: {waitingList.video.credit}, via Wikimedia Commons. Crew and rover photographs: RoboTeam
+          Twente. Partner logos belong to their owners.
+        </p>
       </div>
     </footer>
   )
